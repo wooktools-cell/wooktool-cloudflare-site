@@ -3,8 +3,8 @@ import { site } from "./siteData.js";
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "wooktools",
-  alternateName: "WOOKTOOL",
+  name: site.companyName,
+  alternateName: "wooktools",
   url: site.domain,
   logo: new URL("/images/logo/wooktool-logo-new.webp", site.domain).toString(),
   description: site.description,
@@ -13,7 +13,7 @@ export const organizationSchema = {
     "@type": "Brand",
     name: "WOOKTOOL"
   },
-  sameAs: [site.linkedinUrl, site.facebookUrl, site.alibabaUrl].filter(Boolean),
+  sameAs: [site.facebookUrl, site.alibabaUrl].filter(Boolean),
   knowsAbout: [
     "hand tools manufacturing",
     "custom tape measures",

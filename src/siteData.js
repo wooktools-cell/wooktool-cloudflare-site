@@ -2,7 +2,7 @@ import { cmsBlogPosts } from "./blogData.js";
 
 export const site = {
   name: "WOOKTOOL",
-  companyName: "wooktools",
+  companyName: "Henan Wook Tools Co., Ltd.",
   domain: "https://www.wooktools.com",
   email: "winson@wooktools.com",
   formSubmitEndpoint: "https://formsubmit.co/8651d4d61280ba17a1bd2dc05531d928",

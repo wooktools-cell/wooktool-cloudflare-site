@@ -12,6 +12,10 @@ const title = isRequestQuotePage ? "Hand Tool RFQ | Tape Measures, Utility Knive
 const description = "Request a factory quote for WOOKTOOL tape measures, utility knives and screwdriver sets. Select models, add specifications, quantities, custom logo and private-label packaging requirements in one B2B RFQ.";
 const rfqFaq = [
   {
+    question: "Can I send a reference photo without a model number?",
+    answer: "Choose Send a reference image. Upload a photo or drawing, or describe the product you want to develop. You can leave quantity open at this stage."
+  },
+  {
     question: "How do I request a quote for multiple hand tool models?",
     answer: "Select each tape measure, utility knife or screwdriver set you need, then add the specification, quantity and customization request for every line. Submit the completed RFQ so the factory can review the full project together."
   },
@@ -46,17 +50,18 @@ const schema = [
 <BaseLayout title={title} description={description} path={path} canonicalPath={isCrmPreview ? undefined : "/request-quote/"} image="/images/products/category-tape-measures.png" schema={schema}>
   <section class="page-intro catalog-quote-hero">
     <div>
-      <p class="eyebrow">Multi-model sourcing</p>
-      <h1>{isCrmPreview ? "Select Hand Tool Models and Request a Factory Quote" : "Build a clear product inquiry in one place"}</h1>
-      <p>Browse WOOKTOOL tape measure, utility knife and screwdriver set models, select the versions you need, then send your quantities and private-label requirements as one organized RFQ.</p>
-      <div class="catalog-quote-steps" aria-label="How the product selector works">
-        <span>1. Choose models</span><span>2. Add specifications</span><span>3. Send your RFQ</span>
-      </div>
+      <p class="eyebrow">WOOKTOOL / Factory inquiries</p>
+      <h1>Request a hand tool quote</h1>
+      <p>Choose catalog models for a bulk order, or share a photo or drawing for a custom project.</p>
+      <nav class="quote-routes" aria-label="Inquiry type">
+        <a href="#bulk">Select models for bulk pricing</a>
+        <a href="#project">Send a reference image</a>
+      </nav>
       {isCrmPreview && <p class="catalog-preview-notice">CRM 3.0 preview: this version demonstrates the structured RFQ flow and lead scoring only. It does not send customer data or files.</p>}
     </div>
   </section>
 
-  <section class="section catalog-quote-section" aria-labelledby="selector-title">
+  <section id="bulk" class="section catalog-quote-section" aria-labelledby="selector-title">
     <div class="section-inner">
       <div class="section-header">
         <div>
@@ -83,11 +88,16 @@ const schema = [
         </div>
 
         <aside class="catalog-rfq-panel" id="rfq-builder" aria-labelledby="rfq-title">
+          <div class="project-only">
+            <h2 id="project-title">Tell us about your project</h2>
+            <p>Attach a reference or describe what you need. No model number required. We’ll review quantities, customization and any tooling needs before quoting.</p>
+          </div>
+          <div class="bulk-only">
           <p class="eyebrow">Your inquiry</p>
           <h2 id="rfq-title">Selected models <span id="selected-count">0</span></h2>
           <p class="catalog-rfq-empty" id="catalog-rfq-empty">Choose one or more models to create your inquiry list.</p>
           <p class="catalog-rfq-hint">Keep selecting products from the catalog. You can also add the same model again when you need different specifications or customization.</p>
-          <div class="catalog-rfq-lines" id="catalog-rfq-lines"></div>
+          <div class="catalog-rfq-lines" id="catalog-rfq-lines"></div></div>
 
           <form id="catalog-rfq-form" class="catalog-rfq-form" action={site.formSubmitEndpoint} method="POST" enctype="multipart/form-data" data-track="catalog_rfq_submit" data-crm-preview={isCrmPreview ? "true" : undefined} data-rfq-form>
             <input type="hidden" name="_subject" value="New multi-model product inquiry from WOOKTOOL Product Selector" />
@@ -97,7 +107,12 @@ const schema = [
             <RfqAttributionFields formType={isRequestQuotePage ? "request_quote" : "product_catalog_quote_builder"} />
             <input type="hidden" name="selected_product_lines" id="selected-product-lines" />
             <input class="form-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" />
+            <input type="hidden" name="inquiry_type" value="Bulk order" />
             <div class="catalog-contact-fields">
+              <label class="project-only catalog-field-wide">Estimated quantity (optional)<input name="project_quantity" placeholder="A range is fine, or leave blank if undecided" disabled /></label>
+              <label class="catalog-field-wide">Reference photo or file<input type="file" name="attachment" accept=".pdf,.png,.jpg,.jpeg,.webp,.ai,.zip" /><span>Optional. Attach one file up to 10 MB; combine multiple files into a ZIP. Your file will be sent with this inquiry.</span></label>
+              <label class="catalog-field-wide">Project details<textarea name="additional_requirements" rows="3" placeholder="What should we make or change? Include sizes, colors, components or packaging."></textarea></label>
+
               <label>Name<input type="text" name="name" autocomplete="name" required /></label>
               <label>Business Email<input type="email" name="email" autocomplete="email" required /></label>
               <label>Company<input type="text" name="company" autocomplete="organization" /></label>
@@ -108,8 +123,6 @@ const schema = [
               <label>Expected Delivery<input type="text" name="expected_delivery_time" placeholder="e.g. 45 days after approval" /></label>
               <label>Target Price (optional)<input type="text" name="target_price" placeholder="Optional buyer target only" /></label>
               <fieldset class="catalog-requirements catalog-field-wide"><legend>Requirements</legend><label><input type="checkbox" name="need_custom_logo" value="yes" /> Custom logo</label><label><input type="checkbox" name="need_custom_packaging" value="yes" /> Custom packaging</label><label><input type="checkbox" name="need_sample" value="yes" /> Sample required</label></fieldset>
-              <label class="catalog-field-wide">Supporting file<input type="file" name="attachment" accept=".pdf,.png,.jpg,.jpeg,.webp,.ai,.zip" /><span>Optional. Attach one file up to 10 MB; combine multiple files into a ZIP. Your file will be sent with this inquiry.</span></label>
-              <label class="catalog-field-wide">Additional requirements<textarea name="additional_requirements" rows="3" placeholder="Target delivery date, certification, packaging or other notes"></textarea></label>
             </div>
             {isCrmPreview && <div class="crm-preview-card" id="crm-preview-card" aria-live="polite"><strong>CRM 3.0 preview</strong><span>Choose models and complete fields to view a simulated lead score, grade and follow-up tasks.</span><output id="crm-preview-output">Lead score: 0 · Grade D · Task: First response within 24 hours</output></div>}
             <p class="catalog-form-status" id="catalog-form-status" role="alert"></p>
@@ -233,11 +246,49 @@ const schema = [
     }).join("") || `<p class="catalog-no-results">No matching models found. Try another model code or specification.</p>`;
   }
 
+  const section = document.querySelector("#bulk");
+  const panel = document.querySelector("#rfq-builder");
+  const subject = form.elements.namedItem("_subject");
+  const bulkSubject = subject.value;
+  let project = false;
+  const quickLink = document.querySelector(".mobile-contact-bar [data-track='mobile_sticky_rfq_click']");
+  if (quickLink) {
+    quickLink.textContent = "Your inquiry";
+    quickLink.href = "#rfq-builder";
+    quickLink.addEventListener("click", event => {
+      event.preventDefault();
+      panel.scrollIntoView({ block: "start" });
+    });
+  }
+  const fields = form.querySelector(".catalog-contact-fields");
+  const uploadLabel = fields.querySelector('[name="attachment"]').closest("label");
+  const notesLabel = fields.querySelector("textarea").closest("label");
+  function setRoute() {
+    project = location.hash === "#project";
+    document.querySelectorAll(".quote-routes a").forEach(link => {
+      if (link.hash === (project ? "#project" : "#bulk")) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+    if (project) fields.prepend(uploadLabel, notesLabel);
+    else fields.append(uploadLabel, notesLabel);
+    section.classList.toggle("project-mode", project);
+    panel.setAttribute("aria-labelledby", project ? "project-title" : "rfq-title");
+    section.setAttribute("aria-labelledby", project ? "project-title" : "selector-title");
+    form.elements.namedItem("project_quantity").disabled = !project;
+    form.elements.namedItem("inquiry_type").value = project ? "Custom development" : "Bulk order";
+    subject.value = project ? "New WOOKTOOL custom project inquiry" : bulkSubject;
+    form.querySelector('[type="submit"]').textContent = project ? "Send Project Inquiry" : "Send Product Inquiry";
+    formStatus.textContent = "";
+    updateSummary();
+  }
+  window.addEventListener("hashchange", setRoute);
+  setRoute();
+
   function updateSummary() {
     const lines = selected;
     selectedCount.textContent = String(lines.length);
     emptyState.hidden = lines.length > 0;
-    summaryField.value = lines.map((line, index) => [
+    summaryField.value = project ? "Custom project - no catalog model required" : lines.map((line, index) => [
       `${index + 1}. ${productTitle(line.product)}`,
       `Specification: ${line.specification}`,
       `Quantity: ${line.quantity || "To be confirmed"}`,
@@ -342,7 +393,13 @@ const schema = [
 
   form.addEventListener("submit", (event) => {
     updateSummary();
-    if (!selected.length) {
+    if (project && !form.elements.namedItem("additional_requirements").value.trim() && !form.elements.namedItem("attachment").files.length) {
+      event.preventDefault();
+      formStatus.textContent = "Please attach a reference file or describe your project.";
+      form.elements.namedItem("additional_requirements").focus();
+      return;
+    }
+    if (!project && !selected.length) {
       event.preventDefault();
       formStatus.textContent = "Please add at least one product model before sending your inquiry.";
       document.querySelector("#catalog-products")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -371,11 +428,33 @@ const schema = [
       catalog = data.products || [];
       const requestedModel = new URLSearchParams(window.location.search).get("model");
       const match = requestedModel && catalog.find((item) => item.code.toLowerCase() === requestedModel.toLowerCase());
-      if (match) addProduct(match.code);
+      if (match && !project) addProduct(match.code);
       else {
         renderCatalog(); renderSelected();
-        if (requestedModel) formStatus.textContent = "This model could not be matched. Please search the catalog or contact us to confirm the model.";
+        if (requestedModel && !project) formStatus.textContent = "This model could not be matched. Please search the catalog or contact us to confirm the model.";
       }
     })
     .catch(() => { resultCount.textContent = "Catalog is temporarily unavailable."; productGrid.innerHTML = "<p class=\"catalog-no-results\">Please use the contact page and tell us the product family you need.</p>"; });
 </script>
+
+<style>
+  .catalog-quote-hero { padding-block: clamp(1.3rem, 4vw, 3rem); }
+  .catalog-quote-hero h1 { font-size: clamp(1.8rem, 4vw, 3rem); }
+  .quote-routes { display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1rem; }
+  .quote-routes a { padding:.8rem 1rem; font-weight:700; color:white; border-radius:6px; border:1px solid #ffffffa8; text-align:center; }
+  .quote-routes a:last-child { background:#b84200; border-color:#ffad77; }
+  .quote-routes a:hover, .quote-routes a[aria-current] { background:white; color:#18232e; }
+  #rfq-builder { scroll-margin-top:94px; }
+  #bulk { scroll-margin-top:100px; padding-top:1.5rem; }
+  #bulk:not(.project-mode) .project-only, .project-mode .bulk-only,
+  .project-mode .section-header, .project-mode .catalog-quote-toolbar,
+  .project-mode .catalog-quote-layout > div { display:none; }
+  .project-mode .catalog-quote-layout { display:block; max-width:820px; margin:auto; }
+  .project-mode .catalog-rfq-panel { position:static; }
+  .catalog-contact-fields input[type=file] { min-width:0; max-width:100%; }
+  @media(max-width:600px) {
+    .quote-routes { display:grid; }
+    .catalog-rfq-panel { padding:1rem; }
+    .catalog-contact-fields { grid-template-columns:minmax(0,1fr); }
+  }
+</style>
