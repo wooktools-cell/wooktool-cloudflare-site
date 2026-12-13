@@ -44,6 +44,13 @@ export async function onRequest({ request, next }) {
   }
 
   const normalizedPath = url.pathname.toLowerCase();
+  // Retired originals can persist in the asset cache after a Pages deployment.
+  if (/^\/(?:documents|images)\/certificates\/[^/]+\.(?:pdf|jpg)$/.test(normalizedPath)) {
+    return new Response(null, {
+      status: 410,
+      headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" }
+    });
+  }
   const redirectPath = legacyRedirects.get(normalizedPath);
 
   if (redirectPath) {
