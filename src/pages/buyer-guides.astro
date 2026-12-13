@@ -141,8 +141,8 @@ const answerEngineQuestions = [
 
 const externalOutreachUseCases = [
   {
-    title: "For directory profiles",
-    text: "Use the homepage, products page, factory page, and buyer guide hub as the main links when completing supplier profiles.",
+    title: "Compare suppliers",
+    text: "Check the range, manufacturing photos and sample documents for the products you need.",
     links: [
       { label: "wooktools homepage", href: "/" },
       { label: "Product catalog", href: "/products/" },
@@ -150,8 +150,8 @@ const externalOutreachUseCases = [
     ]
   },
   {
-    title: "For partner resource requests",
-    text: "Share neutral guides that help packaging, logistics, inspection, and distributor partners support their own customers.",
+    title: "Prepare an order",
+    text: "Agree on pack sizes, product data and inspection points before production.",
     links: [
       { label: "Tape measure RFQ checklist", href: "/resources/tape-measure-rfq-quality-checklist/" },
       { label: "Product data checklist", href: "/blog/product-data-checklist-for-hand-tools-distributors/" },
@@ -160,8 +160,8 @@ const externalOutreachUseCases = [
     ]
   },
   {
-    title: "For industry content pitches",
-    text: "Lead with manufacturer-side analysis and practical sourcing solutions instead of sending a pure sales page.",
+    title: "Review quality risks",
+    text: "Discuss the risks that matter to your customers before approving a sample.",
     links: [
       { label: "Chinese manufacturing quality perspective", href: "/blog/is-chinese-manufacturing-low-quality-hand-tools/" },
       { label: "Hand tools factory check guide", href: "/blog/what-buyers-should-check-in-hand-tools-factory-china/" },
@@ -287,7 +287,7 @@ const buyerGuidesSchema = [
     <div class="section-heading">
       <p class="eyebrow">Resource map</p>
       <h2>Choose a sourcing topic</h2>
-      <p>Start from the buyer question closest to your current project, then use the internal links to move from sourcing research to product pages and RFQ submission.</p>
+      <p>Choose the question closest to your project, then compare models or prepare a quote request.</p>
     </div>
     <div class="card-grid guide-grid">
       {guideGroups.map((group) => (
@@ -344,9 +344,9 @@ const buyerGuidesSchema = [
 
   <section class="content-section">
     <div class="section-heading">
-      <p class="eyebrow">External outreach support</p>
-      <h2>Which page should be shared for different link opportunities?</h2>
-      <p>Use these paths when contacting directories, partners, sourcing consultants, and industry websites. Helpful resources are usually safer than aggressive product-page promotion.</p>
+      <p class="eyebrow">Buyer resources</p>
+      <h2>What do you need to check next?</h2>
+      <p>Select a checklist for your current stage of purchasing.</p>
     </div>
     <div class="card-grid three">
       {externalOutreachUseCases.map((item) => (

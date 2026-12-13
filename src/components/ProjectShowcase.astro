@@ -1,0 +1,40 @@
+---
+const projects = [
+  {id: "existing", label: "Existing model", title: "A branded folding utility knife", image: "knife-color-samples", alt: "Color samples of the folding utility knife", width: 1672, height: 941, text: "The buyer supplied a logo. See the print layout, color samples and finished knife.", action: "See the branding process"},
+  {id: "development", label: "New tooling", title: "A gift tape measure with a custom mold", image: "gift-tape-measure", alt: "Finished custom gift tape measure", width: 743, height: 557, text: "Follow the design from the first concept through mold development, scale printing and inspection.", action: "See the development process"}
+];
+---
+<section class="projects" aria-labelledby="projects-heading">
+  <div class="section-inner">
+    <div class="heading">
+      <div><p class="eyebrow">Custom projects</p><h2 id="projects-heading">From a buyer’s brief to a finished tool</h2></div>
+      <a href="/request-quote/#project" data-track="home_reference_click">Send a reference image →</a>
+    </div>
+    <div class="examples">
+      {projects.map(item => (
+        <a class="example" href={`/custom-tool-projects/#${item.id}`} data-track={`home_case_${item.id}`}>
+          <img src={`/images/custom-projects/${item.image}.webp`} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" />
+          <div><span>{item.label}</span><h3>{item.title}</h3><p>{item.text}</p><strong>{item.action} →</strong></div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .projects {padding:clamp(2rem,4vw,3.5rem) max(16px,5vw);background:#f2f4f6}
+  .heading {display:flex;align-items:end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.35rem}
+  .heading h2 {font-size:clamp(1.55rem,3vw,2.15rem);margin:0;line-height:1.15}
+  .heading a,.example strong {color:#a44008;font-weight:750;font-size:.92rem}
+  .examples {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+  .example {display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;background:white;border:1px solid #dce1e6;border-radius:8px;overflow:hidden;text-decoration:none;color:#192432}
+  .example:hover,.example:focus-visible {border-color:#ce5717}
+  .example img {width:100%;height:auto;aspect-ratio:1.78;object-fit:cover;min-height:0}
+  .example div {padding:1.25rem;display:flex;flex-direction:column;align-items:start}
+  .example span {font-size:.73rem;letter-spacing:.08em;color:#99501c;font-weight:800;text-transform:uppercase}
+  .example h3 {margin:.45rem 0;font-size:1.22rem;line-height:1.2}
+  .example p {font-size:.94rem;line-height:1.5;color:#4d5b67;margin:0 0 .9rem}
+  .example strong {margin-top:auto}
+  .example:last-child img {object-position:50% 55%}
+  @media(max-width:960px){.examples{grid-template-columns:1fr}.example img{max-height:330px}}
+  @media(max-width:540px){.example{grid-template-columns:1fr}.example img{height:auto;aspect-ratio:1.7}.example div{padding:1rem}}
+</style>

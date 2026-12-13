@@ -295,20 +295,41 @@ const utilitySchema = [
   image="/images/products/catalog/heavy-duty-utility-knife-main.webp"
   schema={utilitySchema}
 >
-  <section class="page-intro">
+  <section class="page-intro range-heading">
     <div>
       <p class="eyebrow">Utility knives</p>
       <h1>Custom Utility Knife Manufacturer in China</h1>
-      <p>wooktools supplies WOOKTOOL utility knives, box cutters, snap-off knives, safety cutters, and replacement blades for hardware importers, industrial distributors, retailers, and private-label tool brands.</p>
+      <p>Compare folding, snap-off and retractable models for bulk orders. Specify your preferred handle, color, logo and retail packaging.</p>
       <div class="button-row">
-        <a class="button button-primary" href="/contact/#rfq-form" data-track="utility_knife_page_rfq_click">Send Utility Knife RFQ</a>
-        <a class="button button-secondary" href="/oem-odm/" data-track="utility_knife_page_oem_click">Discuss OEM Project</a>
+        <a class="button button-primary" href="#models">Browse models</a>
+        <a class="button button-secondary" href="/request-quote/#project" data-track="range_reference_click">Send a photo</a>
+      </div>
+      <div class="range-links">
+        <a href="/contact/#rfq-form" data-track="utility_knife_page_rfq_click">Send Utility Knife RFQ</a>
+        <a href="/oem-odm/" data-track="utility_knife_page_oem_click">Discuss OEM Project</a>
+        <a href="/custom-tool-projects/#existing">See a private-label folding knife project →</a>
       </div>
     </div>
   </section>
 
-  <GeoAnswerBlock
-    title="WOOKTOOL utility knives: quick sourcing answer"
+  <div id="models" class="range-models">
+  <ProductListing
+    products={categoryCatalogs["Utility Knives"]}
+    eyebrow="Utility knife products"
+    title="WOOKTOOL utility knife product range"
+    description="Select a model for specifications or request a quote directly from the list."
+    showPagination={false}
+    visibleCount={5}
+    collapseRemaining={true}
+    moreLabel="Show more models"
+  />
+
+  </div>
+  <div class="section-inner range-guides">
+    <h2>Buying guide for utility knives</h2>
+  <details><summary>What to include in your order</summary>
+  <GeoAnswerBlock eyebrow="Order planning"
+    title="WOOKTOOL utility knives: what to specify"
     answer="wooktools supplies WOOKTOOL utility knives and box cutters for industrial distributors, hardware retailers, warehouse supply programs, DIY channels, and private-label buyers that need blade format choices, handle customization, safety functions, packaging, barcode, and quality inspection support."
     points={[
       { label: "Best-fit buyers", text: "Industrial distributors, hardware retail programs, warehouse suppliers, DIY channels, and private-label box cutter brands." },
@@ -324,23 +345,14 @@ const utilitySchema = [
     ]}
   />
 
-  <ProductListing
-    products={categoryCatalogs["Utility Knives"]}
-    eyebrow="Utility knife products"
-    title="WOOKTOOL utility knife product range"
-    description="Browse WOOKTOOL utility knife and box cutter models first, then send your blade format, handle style, logo, packaging, quantity, and target market for quotation."
-    showPagination={false}
-    visibleCount={10}
-    collapseRemaining={true}
-    moreLabel="View More Product Styles"
-  />
-
+  </details>
+  <details><summary>Choose utility knives by sourcing goal</summary>
   <section class="section soft">
     <div class="section-inner">
       <div class="section-header">
         <div>
           <p class="eyebrow">Buyer paths</p>
-          <h2>Choose utility knives by sourcing goal</h2>
+          <h2 class="sr-only">Choose utility knives by sourcing goal</h2>
         </div>
         <p>Start with the buyer channel and cutting scenario, then confirm blade format, handle structure, logo, packaging, and MOQ direction.</p>
       </div>
@@ -355,13 +367,14 @@ const utilitySchema = [
       </div>
     </div>
   </section>
-
+  </details>
+  <details><summary>Match utility knife models to your sales channel</summary>
   <section class="section">
     <div class="section-inner">
       <div class="section-header">
         <div>
           <p class="eyebrow">Buyer channel fit</p>
-          <h2>Match utility knife models to your sales channel</h2>
+          <h2 class="sr-only">Match utility knife models to your sales channel</h2>
         </div>
         <p>Utility knife buyers should choose by cutting scenario, safety expectation, refill strategy, and packaging channel rather than appearance alone.</p>
       </div>
@@ -383,12 +396,13 @@ const utilitySchema = [
       </table>
     </div>
   </section>
-
+  </details>
+  <details><summary>OEM box cutter and utility knife capability</summary>
   <section class="section">
     <div class="section-inner grid two">
       <img class="product-square-image" src="/images/products/catalog/heavy-duty-utility-knife-main.webp" alt="WOOKTOOL custom utility knife supplier product image" width="1000" height="1000" />
       <div>
-        <h2>OEM box cutter and utility knife capability</h2>
+        <h2 class="sr-only">OEM box cutter and utility knife capability</h2>
         <p>wooktools supports utility knife manufacturing with custom handle colors, logo placement, blade format, lock style, replacement blade packs, blister cards, hanging cards, color boxes, and carton marks.</p>
         <ul class="check-list">
           <li>Custom utility knife supplier for global importer programs</li>
@@ -403,13 +417,14 @@ const utilitySchema = [
       </div>
     </div>
   </section>
-
+  </details>
+  <details><summary>Custom utility knife options for B2B buyers</summary>
   <section class="section soft">
     <div class="section-inner">
       <div class="section-header">
         <div>
           <p class="eyebrow">OEM customization</p>
-          <h2>Custom utility knife options for B2B buyers</h2>
+          <h2 class="sr-only">Custom utility knife options for B2B buyers</h2>
         </div>
         <p>Use these options to prepare an RFQ for box cutters, snap-off knives, folding utility knives, safety cutters, and replacement blade packs.</p>
       </div>
@@ -425,13 +440,14 @@ const utilitySchema = [
       </div>
     </div>
   </section>
-
+  </details>
+  <details><summary>Quality risks buyers should clarify before production</summary>
   <section class="section">
     <div class="section-inner">
       <div class="section-header">
         <div>
           <p class="eyebrow">Sampling checklist</p>
-          <h2>Quality risks buyers should clarify before production</h2>
+          <h2 class="sr-only">Quality risks buyers should clarify before production</h2>
         </div>
         <p>For utility knife orders, blade safety and packaging details affect buyer confidence, user reviews, and repeat sales. Clarify these points before bulk production.</p>
       </div>
@@ -448,13 +464,14 @@ const utilitySchema = [
       </div>
     </div>
   </section>
-
+  </details>
+  <details><summary>How we support utility knife orders</summary>
   <section class="section">
     <div class="section-inner">
       <div class="section-header">
         <div>
           <p class="eyebrow">Quality and delivery</p>
-          <h2>How we support utility knife orders</h2>
+          <h2 class="sr-only">How we support utility knife orders</h2>
         </div>
         <p>Each utility knife project is reviewed around blade safety, handle assembly, lock function, replacement blade fit, retail packaging, and shipment readiness.</p>
       </div>
@@ -469,13 +486,14 @@ const utilitySchema = [
       </div>
     </div>
   </section>
-
+  </details>
+  <details><summary>Plan a safer utility knife buying program</summary>
   <section class="section soft">
     <div class="section-inner">
       <div class="section-header">
         <div>
           <p class="eyebrow">Related sourcing guides</p>
-          <h2>Plan a safer utility knife buying program</h2>
+          <h2 class="sr-only">Plan a safer utility knife buying program</h2>
         </div>
         <p>These guides connect product selection, factory evaluation, quality control, packaging, and RFQ preparation for utility knife buyers.</p>
       </div>
@@ -490,11 +508,12 @@ const utilitySchema = [
       </div>
     </div>
   </section>
-
+  </details>
+  </div>
   <SeoResourceLinks
     eyebrow="Utility knife sourcing resources"
     title="Related utility knife sourcing paths"
-    description="These pages connect OEM utility knife, private-label box cutter, replacement blade, and quality-control search intent with quote-ready product pages."
+    description="Compare private-label box cutters and check packaging and inspection requirements."
     clusters={utilityKnifeSeoClusters}
   />
 

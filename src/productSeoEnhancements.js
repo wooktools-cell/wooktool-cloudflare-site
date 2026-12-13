@@ -74,7 +74,7 @@ const secondBatchProductSeoEnhancements = {
   "bulk-25ft-tape-measure": {
     metaTitle: "Bulk Tape Measures Wholesale | 25ft OEM Supplier",
     metaDescription:
-      "Source 25ft tape measures in bulk for hardware and construction programs. WOOKTOOL supports OEM logo, packaging, barcode, QC, and export supply.",
+      "Order bulk tape measures in 25 ft lengths. Compare blade widths, logo options and retail packaging. Request a volume quote.",
     keywords: ["bulk 25ft tape measure", "25ft tape measure supplier", "tape measure manufacturer", "private label tape measure", "steel tape measure wholesale"],
     introduction: [
       "Bulk 25ft tape measures are high-frequency SKUs for North American hardware stores, construction supply channels, retail assortments, and distributor catalogs. wooktools supplies WOOKTOOL 25ft steel tape measure options for buyers who need consistent blade readability, stable lock function, export packaging, barcode control, and repeatable bulk supply.",
@@ -224,7 +224,7 @@ const secondBatchProductSeoEnhancements = {
   "private-label-box-cutter": {
     metaTitle: "Custom Box Cutter Manufacturer | Private Label WOOKTOOL",
     metaDescription:
-      "Custom box cutter manufacturer for retail, warehouse, and industrial buyers. Add your logo, handle color, blade format, packaging, barcode, and carton marks.",
+      "Compare custom box cutter options for private-label orders. Choose a handle color, logo and pack style, then send a photo or artwork for a quote.",
     keywords: ["private label box cutter", "box cutter OEM China", "utility knife manufacturer", "private label utility knife", "custom box cutter supplier"],
     introduction: [
       "Private-label box cutters can serve many channels, from warehouse supply and carton-opening programs to hardware retail and DIY tool assortments. wooktools helps buyers build WOOKTOOL utility knife and box cutter programs with logo, handle color, blade options, packaging artwork, barcode labels, carton marks, and export-ready supply.",
@@ -317,7 +317,7 @@ export const productSeoEnhancements = {
   "custom-logo-tape-measure": {
     metaTitle: "Custom Logo Tape Measure Supplier | Private Label WOOKTOOL",
     metaDescription:
-      "Custom logo tape measure supplier for private-label buyers. Source WOOKTOOL steel tape measures with OEM logo, shell color, blade options, packaging, barcode, QC, and flexible MOQ.",
+      "Customize steel tape measures with your logo, case color, scale and packaging. Send your artwork and quantity to check MOQ and request a quote.",
     keywords: [
       "custom logo tape measure",
       "private label tape measure",

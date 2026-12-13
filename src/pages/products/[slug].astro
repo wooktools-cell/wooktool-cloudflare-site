@@ -17,6 +17,11 @@ export function getStaticPaths() {
 }
 
 const { product } = Astro.props;
+const projectExample = product.category === "Tape Measures"
+  ? {href:"/custom-tool-projects/#development", label:"Gift tape measure with custom tooling"}
+  : product.category === "Utility Knives"
+  ? {href:"/custom-tool-projects/#existing", label:"Private-label folding knife"}
+  : {href:"/custom-tool-projects/", label:"How buyers customized a knife and a tape measure"};
 const modelRfqHref = product.catalogCode ? `/request-quote/?model=${encodeURIComponent(product.catalogCode)}#rfq-title` : null;
 const relatedProducts = catalogProducts
   .filter((item) => item.category === product.category && item.slug !== product.slug)
@@ -145,7 +150,7 @@ const buyerGuideLinks = [
   }
 ];
 const geoAnswer =
-  `wooktools supplies ${product.title} as a WOOKTOOL ${categoryLabel} option for global B2B buyers. This page helps importers compare specification, customization, packaging, quality control, and RFQ details before confirming samples or bulk production.`;
+  `For a ${product.title} quote, send the specifications you need, an estimated quantity and the destination market. If you already have a sample, attach a photo and describe what should change.`;
 const geoAnswerPoints = [
   {
     label: "Best-fit buyers",
@@ -285,8 +290,12 @@ const productPageSchema = [
         <h1>{product.title}</h1>
         <p>{product.summary}</p>
         <div class="product-action-row">
-          <a class="button button-primary" href="#product-rfq" data-track="product_intro_rfq_click">Request Product Quote</a>
-          <a class="button button-secondary" href={customizationPath} data-track="product_intro_custom_click">{customizationLabel}</a>
+          <a class="button button-primary" href="#product-rfq" data-track="product_intro_rfq_click">Get a bulk quote</a>
+          <a class="button button-secondary" href="/request-quote/#project" data-track="product_intro_reference_click">Send a reference image</a>
+        </div>
+        <div class="product-case-link">
+          <a href={customizationPath} data-track="product_intro_custom_click">{customizationLabel}</a>
+          <a href={projectExample.href} data-track="product_case_click">Case study · {projectExample.label} →</a>
         </div>
       </div>
       <div class="product-media-panel" aria-label={`${product.title} product image gallery`}>
@@ -333,7 +342,7 @@ const productPageSchema = [
   </section>
 
   <GeoAnswerBlock
-    title={`${product.title}: quick sourcing answer`}
+    title={`${product.title} ordering guide`}
     answer={geoAnswer}
     points={geoAnswerPoints}
     links={geoAnswerLinks}
@@ -508,3 +517,8 @@ const productPageSchema = [
     dialog.addEventListener("close", () => { image.removeAttribute("src"); });
   }
 </script>
+
+<style>
+  .product-case-link {display:grid;gap:.5rem;margin-top:1.15rem}
+  .product-case-link a {color:#9e410d;font-weight:650;font-size:.94rem;text-decoration:underline;text-underline-offset:3px}
+</style>

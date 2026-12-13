@@ -209,20 +209,41 @@ const tapeMeasureSchema = [
   image="/images/products/catalog/heavy-duty-tape-measure-main.webp"
   schema={tapeMeasureSchema}
 >
-  <section class="page-intro">
+  <section class="page-intro range-heading">
     <div>
       <p class="eyebrow">Tape measures</p>
       <h1>Tape Measure Manufacturer in China</h1>
-      <p>wooktools manufactures and supplies WOOKTOOL steel tape measures for global importers, hardware distributors, wholesalers, and private-label tool brands that need stable production, OEM branding, quality control, and export-ready packaging.</p>
+      <p>Compare steel tape measures by length, blade width and scale. For bulk orders, specify your case color, hook, logo and packaging.</p>
       <div class="button-row">
-        <a class="button button-primary" href="/contact/#rfq-form" data-track="tape_measure_page_rfq_click">Send Tape Measure RFQ</a>
-        <a class="button button-secondary" href="/custom-tape-measure/" data-track="tape_measure_page_custom_click">View Custom Options</a>
+        <a class="button button-primary" href="#models">Browse models</a>
+        <a class="button button-secondary" href="/request-quote/#project" data-track="range_reference_click">Send a photo</a>
+      </div>
+      <div class="range-links">
+        <a href="/contact/#rfq-form" data-track="tape_measure_page_rfq_click">Send Tape Measure RFQ</a>
+        <a href="/custom-tape-measure/" data-track="tape_measure_page_custom_click">View Custom Options</a>
+        <a href="/custom-tool-projects/#development">See a custom-molded gift tape measure →</a>
       </div>
     </div>
   </section>
 
-  <GeoAnswerBlock
-    title="WOOKTOOL tape measures: quick sourcing answer"
+  <div id="models" class="range-models">
+  <ProductListing
+    products={categoryCatalogs["Tape Measures"]}
+    eyebrow="Tape measure products"
+    title="WOOKTOOL tape measure product range"
+    description="Select a model for specifications or request a quote directly from the list."
+    showPagination={false}
+    visibleCount={5}
+    collapseRemaining={true}
+    moreLabel="Show more models"
+  />
+
+  </div>
+  <div class="section-inner range-guides">
+    <h2>Buying guide for tape measures</h2>
+  <details><summary>What to include in your order</summary>
+  <GeoAnswerBlock eyebrow="Order planning"
+    title="WOOKTOOL tape measures: what to specify"
     answer="wooktools manufactures WOOKTOOL tape measures for importers, distributors, wholesalers, retail tool programs, and private-label buyers that need custom logo, shell color, blade options, packaging, barcode, carton mark, and quality control support from a China tape measure manufacturer."
     points={[
       { label: "Best-fit buyers", text: "Hardware distributors, retail programs, promotional buyers, wholesalers, and private-label tape measure brands." },
@@ -238,22 +259,13 @@ const tapeMeasureSchema = [
     ]}
   />
 
-  <ProductListing
-    products={categoryCatalogs["Tape Measures"]}
-    eyebrow="Tape measure products"
-    title="WOOKTOOL tape measure product range"
-    description="Browse WOOKTOOL tape measure styles first, then send your preferred model, logo, color, packaging, quantity, and target market for quotation."
-    showPagination={false}
-    visibleCount={10}
-    collapseRemaining={true}
-    moreLabel="View More Product Styles"
-  />
-
+  </details>
+  <details><summary>OEM measuring tape production capability</summary>
   <section class="section">
     <div class="section-inner grid two">
       <img class="product-square-image" src="/images/products/catalog/heavy-duty-tape-measure-main.webp" alt="WOOKTOOL custom tape measure product image for OEM tape measure manufacturer" width="1000" height="1000" />
       <div>
-        <h2>OEM measuring tape production capability</h2>
+        <h2 class="sr-only">OEM measuring tape production capability</h2>
         <p>wooktools supports custom tape measure manufacturing for shell colors, printed logos, tape lengths, blade finishes, hook styles, belt clips, wrist straps, blister cards, color boxes, display boxes, barcode labels, and carton marks.</p>
         <ul class="check-list">
           <li>Custom tape measure supplier for private-label tool buyers</li>
@@ -269,13 +281,14 @@ const tapeMeasureSchema = [
       </div>
     </div>
   </section>
-
+  </details>
+  <details><summary>Custom tape measure options for private-label buyers</summary>
   <section class="section soft">
     <div class="section-inner">
       <div class="section-header">
         <div>
           <p class="eyebrow">OEM customization</p>
-          <h2>Custom tape measure options for private-label buyers</h2>
+          <h2 class="sr-only">Custom tape measure options for private-label buyers</h2>
         </div>
         <p>Use these options to prepare a clearer RFQ. We can help review which model, mold, and packaging direction fits your market and target price.</p>
       </div>
@@ -291,13 +304,14 @@ const tapeMeasureSchema = [
       </div>
     </div>
   </section>
-
+  </details>
+  <details><summary>Quality risks buyers should clarify before production</summary>
   <section class="section">
     <div class="section-inner">
       <div class="section-header">
         <div>
           <p class="eyebrow">Sampling checklist</p>
-          <h2>Quality risks buyers should clarify before production</h2>
+          <h2 class="sr-only">Quality risks buyers should clarify before production</h2>
         </div>
         <p>For custom tape measure orders, small specification details can affect reviews, returns, and repeat sales. These points should be checked before bulk production.</p>
       </div>
@@ -314,12 +328,13 @@ const tapeMeasureSchema = [
       </div>
     </div>
   </section>
-
+  </details>
+  <details><summary>Bulk tape measures for importers and private-label buyers</summary>
   <section class="section">
     <div class="section-inner content-grid">
       <div class="content-copy">
         <p class="eyebrow">Wholesale tape measure supply</p>
-        <h2>Bulk tape measures for importers and private-label buyers</h2>
+        <h2 class="sr-only">Bulk tape measures for importers and private-label buyers</h2>
         <p>As a tape measure manufacturer in China, wooktools helps B2B buyers build practical measuring tape programs under the WOOKTOOL brand or with private-label packaging. Common buyer groups include hardware importers, tool distributors, wholesalers, promotional product buyers, Amazon and eBay sellers, construction tool suppliers, and retail chains.</p>
         <p>Common tape measure lengths include 3m, 5m, 7.5m, 8m, 10m, 16ft, and 25ft. Buyers can discuss metric, inch, or dual-unit blade printing, blade width, case material, lock design, hook style, belt clip, wrist strap, and packaging presentation. For brand projects, wooktools can support custom logo tape measures, custom shell colors, barcode-ready packaging, and carton marks for warehouse and retail handling.</p>
         <p>Before quotation, buyers can send a reference product photo, target market, estimated order quantity, required length, logo file, packaging style, target price, and delivery schedule. This helps the wooktools team confirm whether an existing mold, standard WOOKTOOL model, or adjusted private-label solution is most suitable.</p>
@@ -335,10 +350,11 @@ const tapeMeasureSchema = [
       </div>
     </div>
   </section>
-
+  </details>
+  <details><summary>Common tape measure specifications</summary>
   <section class="section soft">
     <div class="section-inner">
-      <h2>Common tape measure specifications</h2>
+      <h2 class="sr-only">Common tape measure specifications</h2>
       <table class="spec-table">
         <tbody>
           <tr><th>Product Type</th><td>Heavy-duty tape measure, compact measuring tape, custom logo tape measure, wide blade tape measure, pocket tape measure</td></tr>
@@ -357,13 +373,14 @@ const tapeMeasureSchema = [
       </table>
     </div>
   </section>
-
+  </details>
+  <details><summary>How we support tape measure orders</summary>
   <section class="section">
     <div class="section-inner">
       <div class="section-header">
         <div>
           <p class="eyebrow">Quality and delivery</p>
-          <h2>How we support tape measure orders</h2>
+          <h2 class="sr-only">How we support tape measure orders</h2>
         </div>
         <p>From RFQ to shipment, each project is reviewed around specification, sample confirmation, production stability, and export packaging.</p>
       </div>
@@ -378,13 +395,14 @@ const tapeMeasureSchema = [
       </div>
     </div>
   </section>
-
+  </details>
+  <details><summary>Plan a better tape measure buying program</summary>
   <section class="section soft">
     <div class="section-inner">
       <div class="section-header">
         <div>
           <p class="eyebrow">Related sourcing guides</p>
-          <h2>Plan a better tape measure buying program</h2>
+          <h2 class="sr-only">Plan a better tape measure buying program</h2>
         </div>
         <p>These guides help buyers compare factories, prepare custom specifications, and reduce sampling mistakes before placing a bulk order.</p>
       </div>
@@ -399,11 +417,12 @@ const tapeMeasureSchema = [
       </div>
     </div>
   </section>
-
+  </details>
+  </div>
   <SeoResourceLinks
     eyebrow="Tape measure sourcing resources"
     title="Related tape measure sourcing paths"
-    description="These links concentrate authority around custom tape measure supplier, tape measure manufacturer, quality control, and quote-ready product pages."
+    description="Compare tape lengths and branding options, then review quality checks before ordering."
     clusters={tapeMeasureSeoClusters}
   />
 

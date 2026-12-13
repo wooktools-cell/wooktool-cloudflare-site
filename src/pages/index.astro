@@ -1,4 +1,5 @@
 ---
+import ProjectShowcase from "../components/ProjectShowcase.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import ProductCard from "../components/ProductCard.astro";
@@ -123,18 +124,16 @@ const homeSeoClusters = [
     </div>
   </section>
 
-  <section class="section soft">
-    <div class="section-inner grid two">
-      <div>
-        <p class="eyebrow">Why choose wooktools</p>
-        <h2>Built for importers, wholesalers, and private-label brands</h2>
-        <p>wooktools focuses on export-oriented hand tool manufacturing under the WOOKTOOL brand, with practical customization, consistent quality control, and responsive communication for overseas buyers.</p>
-      </div>
-      <ul class="check-list">
-        {sellingPoints.map((point) => <li>{point}</li>)}
-      </ul>
-    </div>
-  </section>
+  <ProjectShowcase />
+  <details class="section-inner home-strengths">
+    <summary>How we support importers, wholesalers and private-label brands</summary>
+    <ul class="check-list">{sellingPoints.map((point) => <li>{point}</li>)}</ul>
+  </details>
+  <style>
+    .home-strengths {width:min(1180px,90%);padding-block:1.1rem;border-bottom:1px solid #dae1e7}
+    .home-strengths summary {cursor:pointer;font-weight:700}
+    .home-strengths ul {margin-top:1rem}
+  </style>
 
   <section class="section">
     <div class="section-inner">
@@ -240,7 +239,7 @@ const homeSeoClusters = [
   <SeoResourceLinks
     eyebrow="Sourcing resources"
     title="Find the right products and sourcing guidance"
-    description="These internal links connect the homepage to the highest-intent product, customization, factory, quality, and sourcing pages."
+    description="Compare models, review factory photos and check what to include in a quotation request."
     clusters={homeSeoClusters}
   />
 
