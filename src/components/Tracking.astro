@@ -46,7 +46,21 @@ const { metaPixelId = "" } = site.analytics || {};
 )}
 
 <script>
-  const rfqHandoffStorageKey = "wooktool_rfq_handoff_v1";
+  import "../rfqTouch.js";
+
+  const routeOf = (form) => {
+    if (form.dataset.rfqRoute === "project") return "project";
+    if (form.dataset.rfqRoute === "bulk") return "bulk";
+    return form.dataset.track === "form_submit" ? "contact" : "compact";
+  };
+  // Only controlled values go to analytics. Never pass field values or file names.
+  const rfqContext = (form) => ({
+    form_id: form.id || form.dataset.track || "rfq",
+    inquiry_type: routeOf(form),
+    has_attachment: form.querySelector('input[name="attachment"]')?.files?.length ? "yes" : "no",
+    product_line_count: routeOf(form) === "bulk" ? form.closest("aside")?.querySelectorAll("[data-line]").length || 0 : 0
+  });
+  const rfqHandoffStorageKey = "wooktool_rfq_handoff_v2";
   const rfqHandoffMaxAgeMs = 30 * 60 * 1000;
 
   const trackEvent = (eventName, params = {}) => {
@@ -79,8 +93,8 @@ const { metaPixelId = "" } = site.analytics || {};
       if (!eventId) return;
       window.sessionStorage.setItem(rfqHandoffStorageKey, JSON.stringify({
         event_id: eventId,
-        form_id: form.id || form.getAttribute("data-track") || "rfq",
-        source_page: `${window.location.pathname}${window.location.search}`,
+        ...rfqContext(form),
+        source_page: window.location.pathname,
         submitted_at: Date.now()
       }));
     } catch {
@@ -114,6 +128,9 @@ const { metaPixelId = "" } = site.analytics || {};
       event_id: confirmedHandoff.event_id,
       form_id: confirmedHandoff.form_id,
       source_page: confirmedHandoff.source_page,
+      inquiry_type: confirmedHandoff.inquiry_type,
+      has_attachment: confirmedHandoff.has_attachment,
+      product_line_count: confirmedHandoff.product_line_count,
       page_path: window.location.pathname,
       method: "thank_you_redirect",
       confirmation_level: "browser_redirect"
@@ -134,27 +151,42 @@ const { metaPixelId = "" } = site.analytics || {};
     }
   });
 
-  const startedForms = new WeakSet();
+  const startedForms = new WeakMap();
+  function startRfq(form) {
+    if (!form || form.dataset.crmPreview === "true") return;
+    const paths = startedForms.get(form) || new Set();
+    if (paths.has(routeOf(form))) return;
+    paths.add(routeOf(form));
+    startedForms.set(form, paths);
+    trackEvent("rfq_start", { ...rfqContext(form), page_path: location.pathname });
+  }
+
   document.addEventListener("focusin", (event) => {
-    const form = event.target instanceof Element ? event.target.closest("form[data-track]") : null;
-    if (!form || startedForms.has(form)) return;
-    startedForms.add(form);
-    trackEvent("rfq_start", { form_id: form.id || form.getAttribute("data-track"), page_path: window.location.pathname });
+    if (event.target instanceof Element) startRfq(event.target.closest("form[data-rfq-form]"));
+  });
+  document.addEventListener("change", (event) => {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement) || input.name !== "attachment" || !input.files?.length) return;
+    const form = input.closest("form[data-rfq-form]");
+    if (!form || form.dataset.crmPreview === "true") return;
+    startRfq(form);
+    trackEvent("rfq_file_selected", { ...rfqContext(form), page_path: location.pathname });
   });
 
+  // The catalog validates on the form itself, before this bubbling listener.
+  // Populate the correlation ID synchronously before native FormData serialization.
   document.addEventListener("submit", (event) => {
-    const form = event.target instanceof HTMLFormElement ? event.target.closest("[data-track]") : null;
-    if (!form) return;
-    // Defer until all form validation/preview handlers have run.
-    queueMicrotask(() => {
-      if (event.defaultPrevented) return;
-      saveRfqHandoff(form);
-      trackEvent("rfq_submit_attempt", {
-        form_id: form.id || form.getAttribute("data-track") || "rfq",
-        page_path: window.location.pathname,
-        method: "native_form_handoff",
-        product_line_count: form.closest("aside")?.querySelectorAll("[data-line]").length || 0
-      });
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || !form.matches("[data-rfq-form]") ||
+        event.defaultPrevented || form.dataset.crmPreview === "true") return;
+    const id = form.querySelector('[data-rfq-attribution="rfq_event_id"]');
+    if (id) id.value = "";
+    saveRfqHandoff(form);
+    startRfq(form);
+    trackEvent("rfq_submit_attempt", {
+      ...rfqContext(form),
+      page_path: location.pathname,
+      method: "native_form_handoff"
     });
   });
 </script>

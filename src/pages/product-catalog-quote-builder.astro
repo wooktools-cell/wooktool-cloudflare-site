@@ -107,9 +107,9 @@ const schema = [
             <RfqAttributionFields formType={isRequestQuotePage ? "request_quote" : "product_catalog_quote_builder"} />
             <input type="hidden" name="selected_product_lines" id="selected-product-lines" />
             <input class="form-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" />
-            <input type="hidden" name="inquiry_type" value="Bulk order" />
+            <input type="hidden" name="product_interest" value="Custom product development" disabled />
             <div class="catalog-contact-fields">
-              <label class="project-only catalog-field-wide">Estimated quantity (optional)<input name="project_quantity" placeholder="A range is fine, or leave blank if undecided" disabled /></label>
+              <label class="project-only catalog-field-wide">Estimated quantity (optional)<input name="estimated_quantity" placeholder="A range is fine, or leave blank if undecided" disabled /></label>
               <label class="catalog-field-wide">Reference photo or file<input type="file" name="attachment" accept=".pdf,.png,.jpg,.jpeg,.webp,.ai,.zip" /><span>Optional. Attach one file up to 10 MB; combine multiple files into a ZIP. Your file will be sent with this inquiry.</span></label>
               <label class="catalog-field-wide">Project details<textarea name="additional_requirements" rows="3" placeholder="What should we make or change? Include sizes, colors, components or packaging."></textarea></label>
 
@@ -263,6 +263,8 @@ const schema = [
   const fields = form.querySelector(".catalog-contact-fields");
   const uploadLabel = fields.querySelector('[name="attachment"]').closest("label");
   const notesLabel = fields.querySelector("textarea").closest("label");
+  const formType = form.elements.namedItem("form_type");
+  const catalogType = formType.value;
   function setRoute() {
     project = location.hash === "#project";
     document.querySelectorAll(".quote-routes a").forEach(link => {
@@ -274,8 +276,10 @@ const schema = [
     section.classList.toggle("project-mode", project);
     panel.setAttribute("aria-labelledby", project ? "project-title" : "rfq-title");
     section.setAttribute("aria-labelledby", project ? "project-title" : "selector-title");
-    form.elements.namedItem("project_quantity").disabled = !project;
-    form.elements.namedItem("inquiry_type").value = project ? "Custom development" : "Bulk order";
+    form.elements.namedItem("estimated_quantity").disabled = !project;
+    form.elements.namedItem("product_interest").disabled = !project;
+    formType.value = project ? "custom_project" : catalogType;
+    form.dataset.rfqRoute = project ? "project" : "bulk";
     subject.value = project ? "New WOOKTOOL custom project inquiry" : bulkSubject;
     form.querySelector('[type="submit"]').textContent = project ? "Send Project Inquiry" : "Send Product Inquiry";
     formStatus.textContent = "";
@@ -288,7 +292,8 @@ const schema = [
     const lines = selected;
     selectedCount.textContent = String(lines.length);
     emptyState.hidden = lines.length > 0;
-    summaryField.value = project ? "Custom project - no catalog model required" : lines.map((line, index) => [
+    summaryField.disabled = project;
+    summaryField.value = project ? "" : lines.map((line, index) => [
       `${index + 1}. ${productTitle(line.product)}`,
       `Specification: ${line.specification}`,
       `Quantity: ${line.quantity || "To be confirmed"}`,
