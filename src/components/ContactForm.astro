@@ -16,23 +16,24 @@ import RfqAttributionFields from "./RfqAttributionFields.astro";
   <input type="hidden" name="_captcha" value="false" />
   <RfqAttributionFields formType="contact_form" />
   <input class="form-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" />
+  <p class="field-note required-note">* Required fields</p>
   <div class="form-grid">
     <label>
-      Name
+      Name *
       <input type="text" name="name" autocomplete="name" required />
     </label>
     <label>
-      Email
+      Email *
       <input type="email" name="email" autocomplete="email" required />
     </label>
     <label>
-      Country
+      Country or market
       <input type="text" name="country" autocomplete="country-name" />
     </label>
     <label>
-      Product Interest
+      Product interest *
       <input type="text" name="product_interest" list="product-interest-options" aria-describedby="product-interest-note" required />
-      <span class="field-note" id="product-interest-note">Examples: tape measures, utility knives, screwdriver sets, OEM/ODM hand tools.</span>
+      <span class="field-note" id="product-interest-note">A tool type or model is enough.</span>
       <datalist id="product-interest-options">
         <option value="Tape Measures"></option>
         <option value="Custom Tape Measure"></option>
@@ -42,17 +43,27 @@ import RfqAttributionFields from "./RfqAttributionFields.astro";
       </datalist>
     </label>
     <label>
-      Estimated Quantity
-      <input type="text" name="estimated_quantity" />
+      Estimated quantity
+      <input type="text" name="estimated_quantity" placeholder="Optional, per model" />
     </label>
   </div>
   <label>
-    Message
-    <textarea name="message" rows="7" required></textarea>
+    Message *
+    <textarea name="message" rows="4" required aria-describedby="message-hint" placeholder="What would you like to order or change?"></textarea>
+    <span class="field-note" id="message-hint">For a custom quote, include the size, logo location or packaging you have in mind. We’ll check the minimum order for your design.</span>
   </label>
-  <button class="button button-primary" type="submit" data-track="contact_form_submit_click">Send Your RFQ to wooktools</button>
-  <p class="form-note">Your RFQ will be sent to <a href={`mailto:${site.email}`} data-track="email_click">{site.email}</a>. Prefer direct contact? Message us on <a href={site.whatsappUrl} data-track="whatsapp_click">WhatsApp</a> or follow <a href={site.facebookUrl} data-track="facebook_contact_form_click">WOOKTOOL on Facebook</a>.</p>
+  <button class="button button-primary" type="submit" data-track="contact_form_submit_click">Send inquiry</button>
+  <p class="form-note">If the confirmation page doesn’t appear, check with us before resending. Email <a href={`mailto:${site.email}`} data-track="email_click">{site.email}</a> or message us on <a href={site.whatsappUrl} data-track="whatsapp_click">WhatsApp</a>. <a href={site.facebookUrl} data-track="facebook_contact_form_click">WOOKTOOL on Facebook</a>.</p>
 </form>
+
+<style>
+  .contact-form .field-note, .contact-form .form-note { font-weight: 400; line-height: 1.45; margin: 0; }
+  .contact-form input, .contact-form textarea { font-weight: 400; }
+  .contact-form .form-grid { align-items: start; }
+  .contact-form .form-grid label:last-child { grid-column: 1 / -1; }
+  .contact-form input, .contact-form textarea { scroll-margin-top: 7rem; }
+  .contact-form .form-note a { text-decoration: underline; text-underline-offset: 2px; }
+</style>
 
 <script>
   const params = new URLSearchParams(window.location.search);

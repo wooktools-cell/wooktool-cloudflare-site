@@ -90,13 +90,13 @@ const schema = [
         <aside class="catalog-rfq-panel" id="rfq-builder" aria-labelledby="rfq-title">
           <div class="project-only">
             <h2 id="project-title">Tell us about your project</h2>
-            <p>Attach a reference or describe what you need. No model number required. We’ll review quantities, customization and any tooling needs before quoting.</p>
+            <p>Upload a reference or describe your idea. No model number required. We check minimum quantities by design and process, including any new tooling.</p>
           </div>
           <div class="bulk-only">
           <p class="eyebrow">Your inquiry</p>
           <h2 id="rfq-title">Selected models <span id="selected-count">0</span></h2>
           <p class="catalog-rfq-empty" id="catalog-rfq-empty">Choose one or more models to create your inquiry list.</p>
-          <p class="catalog-rfq-hint">Keep selecting products from the catalog. You can also add the same model again when you need different specifications or customization.</p>
+          <p class="catalog-rfq-hint">Add a separate line for each size, color or packaging option. Enter the quantity per version so we can check the minimum order for each.</p>
           <div class="catalog-rfq-lines" id="catalog-rfq-lines"></div></div>
 
           <form id="catalog-rfq-form" class="catalog-rfq-form" action={site.formSubmitEndpoint} method="POST" enctype="multipart/form-data" data-track="catalog_rfq_submit" data-crm-preview={isCrmPreview ? "true" : undefined} data-rfq-form>
@@ -109,9 +109,10 @@ const schema = [
             <input class="form-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" />
             <input type="hidden" name="product_interest" value="Custom product development" disabled />
             <div class="catalog-contact-fields">
-              <label class="project-only catalog-field-wide">Estimated quantity (optional)<input name="estimated_quantity" placeholder="A range is fine, or leave blank if undecided" disabled /></label>
+              <label class="project-only catalog-field-wide">Quantity per version (optional)<input name="estimated_quantity" placeholder="A range is fine, or leave blank" disabled /></label>
               <label class="catalog-field-wide">Reference photo or file<input type="file" name="attachment" accept=".pdf,.png,.jpg,.jpeg,.webp,.ai,.zip" /><span>Optional. Attach one file up to 10 MB; combine multiple files into a ZIP. Your file will be sent with this inquiry.</span></label>
-              <label class="catalog-field-wide">Project details<textarea name="additional_requirements" rows="3" placeholder="What should we make or change? Include sizes, colors, components or packaging."></textarea></label>
+              <label class="catalog-field-wide">Project details<textarea name="additional_requirements" rows="3" aria-describedby="project-detail-hint" placeholder="What should we make or change?"></textarea>
+                <span id="project-detail-hint">Tell us where the change goes, such as a case logo or printed tape markings. For new designs, describe the size and function.</span></label>
 
               <label>Name<input type="text" name="name" autocomplete="name" required /></label>
               <label>Business Email<input type="email" name="email" autocomplete="email" required /></label>
@@ -407,7 +408,7 @@ const schema = [
     if (!project && !selected.length) {
       event.preventDefault();
       formStatus.textContent = "Please add at least one product model before sending your inquiry.";
-      document.querySelector("#catalog-products")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.querySelector("#catalog-products")?.scrollIntoView({ behavior: "instant", block: "start" });
       return;
     }
     const attachment = form.querySelector('[name="attachment"]')?.files?.[0];

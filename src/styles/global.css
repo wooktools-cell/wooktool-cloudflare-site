@@ -2418,6 +2418,10 @@ small,
     border-bottom: 0;
   }
 
+  body:has(.contact-form:focus-within, #catalog-rfq-form:focus-within) .mobile-contact-bar {
+    display: none;
+  }
+
   .mobile-contact-bar {
     position: fixed;
     right: 0.75rem;
