@@ -17,7 +17,7 @@ export const site = {
     metaPixelId: ""
   },
   description:
-    "wooktools is a China-based custom hand tools manufacturer supplying WOOKTOOL tape measures, utility knives, screwdriver sets, OEM/ODM tools, and private-label packaging for global B2B buyers."
+    "Custom hand tool manufacturer in China for WOOKTOOL tape measures, utility knives and screwdriver sets. We support bulk customization, private-label packaging and new product development."
 };
 
 export const navItems = [

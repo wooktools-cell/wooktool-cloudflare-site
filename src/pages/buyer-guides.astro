@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CTA from "../components/CTA.astro";
 import { blogPosts } from "../siteData.js";
-import { breadcrumbSchema, faqSchema } from "../schema.js";
+import { organizationRef, breadcrumbSchema, faqSchema } from "../schema.js";
 
 const guideGroups = [
   {
@@ -212,8 +212,7 @@ const buyerGuidesSchema = [
       "Practical hand tools sourcing resources from wooktools for custom tape measures, utility knives, screwdriver sets, OEM/ODM, private label packaging, quality control, and China sourcing.",
     url: "https://www.wooktools.com/buyer-guides/",
     publisher: {
-      "@type": "Organization",
-      name: "wooktools",
+      ...organizationRef,
       brand: {
         "@type": "Brand",
         name: "WOOKTOOL"

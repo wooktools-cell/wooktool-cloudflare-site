@@ -1,4 +1,5 @@
 ---
+import { organizationRef } from "../schema.js";
 import { site } from "../siteData.js";
 
 const {
@@ -15,7 +16,8 @@ const canonical = new URL(canonicalPath || path, site.domain).toString();
 const ogImage = new URL(image, site.domain).toString();
 const webPageSchema = {
   "@context": "https://schema.org",
-  "@type": "WebPage",
+  "@type": path === "/about/" ? "AboutPage" : "WebPage",
+  ...(path === "/about/" ? { mainEntity: organizationRef } : {}),
   name: title,
   description,
   url: canonical,
@@ -26,8 +28,7 @@ const webPageSchema = {
     url: site.domain
   },
   publisher: {
-    "@type": "Organization",
-    name: site.companyName,
+    ...organizationRef,
     brand: {
       "@type": "Brand",
       name: site.name

@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import CTA from "../../components/CTA.astro";
 import CompactRFQ from "../../components/CompactRFQ.astro";
 import { site } from "../../siteData.js";
-import { breadcrumbSchema } from "../../schema.js";
+import { organizationRef, breadcrumbSchema } from "../../schema.js";
 
 export async function getStaticPaths() {
   const postModules = import.meta.glob("../../cms/blog/*.md", { eager: true });
@@ -34,12 +34,10 @@ const blogSchema = [
     datePublished: post.frontmatter.date,
     dateModified: post.frontmatter.updated,
     author: {
-      "@type": "Organization",
-      name: "wooktools"
+      ...organizationRef
     },
     publisher: {
-      "@type": "Organization",
-      name: "wooktools",
+      ...organizationRef,
       logo: {
         "@type": "ImageObject",
         url: new URL("/images/logo/wooktool-logo-new.webp", site.domain).toString()

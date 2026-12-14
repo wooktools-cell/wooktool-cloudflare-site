@@ -1,4 +1,5 @@
 ---
+import { site } from "../siteData.js";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CTA from "../components/CTA.astro";
 import CompactRFQ from "../components/CompactRFQ.astro";
@@ -34,7 +35,7 @@ const complianceSummaries = [
   path="/factory/"
   schema={factorySchema}
 >
-  <section class="page-intro"><div><p class="eyebrow">Factory</p><h1>Hand Tools Factory China</h1><p>wooktools provides factory-direct tape measure and hand tool manufacturing support for B2B buyers who need stable production, OEM customization, quality control, and export delivery planning.</p></div></section>
+  <section class="page-intro"><div><p class="eyebrow">Factory</p><h1>Hand Tools Factory China</h1><p><a href="/about/" style="text-decoration: underline">{site.companyName}</a> supports bulk customization and new product development for WOOKTOOL hand tools. Explore the production steps and sample checks below.</p></div></section>
   <section class="section">
     <div class="section-inner grid two">
       <img class="factory-main-photo" src="/images/factory/plastic-injection-molding-machines.jpg" alt="WOOKTOOL plastic injection molding machines for custom tape measure shells and OEM hand tool production" width="1600" height="1200" />
@@ -55,9 +56,9 @@ const complianceSummaries = [
       <div class="section-header">
         <div>
           <p class="eyebrow">Factory gallery</p>
-          <h2>Factory proof for overseas buyers</h2>
+          <h2 id="production" style="scroll-margin-top: 7rem">From assembly to packing</h2>
         </div>
-        <p>These image blocks show tape measure assembly, custom mold capability, quality inspection, testing equipment, packing, and shipment readiness for overseas buyers evaluating long-term hand tool supply.</p>
+        <p>See the assembly line, mold workshop and testing equipment. Review the <a href="/quality-control/" style="text-decoration: underline">quality checks</a> to discuss for your order.</p>
       </div>
       <div class="factory-gallery">
         {factoryGallery.items.map((item) => (
@@ -74,7 +75,7 @@ const complianceSummaries = [
     <div class="section-inner grid four">
       <article class="info-card"><h3>Factory-direct</h3><p>Communication and production coordination come from the manufacturing source.</p></article>
       <article class="info-card"><h3>QC records</h3><p>Inspection standards, product checks, packaging review, and buyer-specific quality notes can be confirmed before shipment.</p></article>
-      <article class="info-card"><h3>Packaging proof</h3><p>Display private-label packaging, carton marks, barcode labels, and retail presentation.</p></article>
+      <article class="info-card"><h3>Packaging proof</h3><p>Share your packaging artwork, barcode requirements and carton marks for review.</p></article>
       <article class="info-card"><h3>Export support</h3><p>Tell us your destination and required shipping documents so we can review packing and dispatch requirements.</p></article>
     </div>
   </section>
@@ -82,11 +83,11 @@ const complianceSummaries = [
     <div class="section-inner content-grid">
       <div class="content-copy">
         <p class="eyebrow">Before factory inquiry</p>
-        <h2>What buyers can ask wooktools to verify</h2>
-        <p>Factory proof should connect to the actual product program. Buyers can ask about injection molding support, assembly workflow, custom mold direction, quality-control checkpoints, packaging readiness, barcode labels, carton marks, and export support. This helps connect factory capability with practical RFQ decisions.</p>
+        <h2>What to confirm before sampling</h2>
+        <p>For an existing model, tell us which dimensions, materials and packaging matter to your buyers. For a new design, send a sketch or reference photo so we can assess the tooling and sample checks you need.</p>
       </div>
       <div class="info-card">
-        <h3>Factory-related links</h3>
+        <h3>Plan your order</h3>
         <ul class="link-list">
           <li><a href="/oem-odm/">OEM/ODM hand tools</a></li>
           <li><a href="/quality-control/">Quality control process</a></li>
@@ -96,7 +97,7 @@ const complianceSummaries = [
       </div>
     </div>
   </section>
-  <section class="section soft" id="compliance-documents">
+  <section class="section soft" id="compliance-documents" style="scroll-margin-top: 7rem">
     <div class="section-inner">
       <div class="section-header">
         <h2>Tape measure compliance summaries</h2>
@@ -121,7 +122,7 @@ const complianceSummaries = [
   <section class="section soft">
     <div class="section-inner">
       <CompactRFQ
-        title="Request Product Quote from wooktools Factory"
+        title="Request a factory quote"
         productInterest="Factory-direct OEM hand tools"
         source="factory"
       />

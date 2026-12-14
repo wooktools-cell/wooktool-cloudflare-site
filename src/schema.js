@@ -1,17 +1,22 @@
 import { site } from "./siteData.js";
 
+export const organizationRef = {
+  "@type": "Organization",
+  "@id": site.domain + "/#organization",
+  name: site.companyName
+};
+
 export const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: site.companyName,
-  alternateName: "wooktools",
+  ...organizationRef,
+  mainEntityOfPage: site.domain + "/about/",
   url: site.domain,
   logo: new URL("/images/logo/wooktool-logo-new.webp", site.domain).toString(),
   description: site.description,
   email: site.email,
   brand: {
     "@type": "Brand",
-    name: "WOOKTOOL"
+    name: site.name
   },
   sameAs: [site.facebookUrl, site.alibabaUrl].filter(Boolean),
   knowsAbout: [
@@ -35,11 +40,10 @@ export const websiteSchema = {
   url: site.domain,
   description: site.description,
   publisher: {
-    "@type": "Organization",
-    name: "wooktools",
+    ...organizationRef,
     brand: {
       "@type": "Brand",
-      name: "WOOKTOOL"
+      name: site.name
     }
   }
 };
@@ -64,12 +68,10 @@ export const articleSchema = ({ title, description, path, image, datePublished, 
   datePublished,
   dateModified: dateModified || datePublished,
   author: {
-    "@type": "Organization",
-    name: "wooktools"
+    ...organizationRef
   },
   publisher: {
-    "@type": "Organization",
-    name: "wooktools",
+    ...organizationRef,
     logo: {
       "@type": "ImageObject",
       url: new URL("/images/logo/wooktool-logo-new.webp", site.domain).toString()
@@ -99,11 +101,10 @@ export const productCollectionSchema = ({ name, description, path, image }) => (
   url: new URL(path, site.domain).toString(),
   image: image ? new URL(image, site.domain).toString() : undefined,
   publisher: {
-    "@type": "Organization",
-    name: "wooktools",
+    ...organizationRef,
     brand: {
       "@type": "Brand",
-      name: "WOOKTOOL"
+      name: site.name
     }
   }
 });

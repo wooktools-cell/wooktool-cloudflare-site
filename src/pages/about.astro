@@ -1,30 +1,90 @@
 ---
 import { site } from "../siteData.js";
+import { breadcrumbSchema, organizationSchema } from "../schema.js";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CTA from "../components/CTA.astro";
+
+const path = "/about/";
+const schema = [organizationSchema, breadcrumbSchema([
+  { name: "Home", path: "/" },
+  { name: "About", path }
+])];
 ---
 
 <BaseLayout
   title="About Henan Wook Tools Co., Ltd. | WOOKTOOL"
-  description="Learn about wooktools, a China hand tools factory for WOOKTOOL tape measures, utility knives, screwdriver sets, OEM/ODM projects, QC, and packaging."
-  path="/about/"
+  description="Meet Henan Wook Tools Co., Ltd., the company behind WOOKTOOL hand tools. Explore production photos, sample inspections and two custom tool projects."
+  path={path}
+  image="/images/factory/tape-measure-assembly-line-1.jpg"
+  schema={schema}
 >
-  <section class="page-intro"><div><p class="eyebrow">About us</p><h1>Hand Tools Factory in China</h1><p>{site.companyName} supplies WOOKTOOL tape measures, utility knives and screwdriver sets to importers, distributors and private-label buyers.</p></div></section>
-  <section class="section">
-    <div class="section-inner grid two">
+  <div class="profile">
+    <section class="company">
       <div>
-        <h2>Customize a model or develop a new tool</h2>
-        <p>For an existing model, tell us which dimensions, components, colors and packaging you want to change. We review minimum quantities against your specifications.</p>
-        <p>Developing a new tool? Send a photo, sketch or sample description so we can review the design and assess whether new tooling is needed.</p>
-        <p><a href="/factory/">See our factory</a> · <a href="/custom-tool-projects/">Explore custom projects</a> · <a href="/request-quote/#project">Share a design</a></p>
+        <p class="eyebrow">About WOOKTOOL</p>
+        <h1>{site.companyName}</h1>
+        <p>We manufacture WOOKTOOL tape measures, utility knives and screwdriver sets in China for importers, distributors and private-label brands.</p>
+        <p>For bulk orders, we can adapt a model from our range or help develop a new tool. We review the components, finish, packaging and quantity for each version before confirming the minimum order and price.</p>
+        <a class="more" href="/factory/#production">See production and inspection photos <span aria-hidden="true">→</span></a>
       </div>
-      <div class="grid two">
-        <article class="info-card"><h3>Manufacturing experience</h3><p>Product support for tape measures, utility knives, screwdriver sets, and related hand tool categories.</p></article>
-        <article class="info-card"><h3>Self-operated export team</h3><p>Inquiry handling, quotation preparation, sample follow-up, and order communication for overseas buyers.</p></article>
-        <article class="info-card"><h3>Quality control</h3><p>Inspection checkpoints can be defined for raw materials, production, finished products, packaging, and shipment.</p></article>
-        <article class="info-card"><h3>Service capability</h3><p>OEM branding, packaging development, flexible MOQ discussion, and support for global market buyers.</p></article>
+      <img src="/images/factory/tape-measure-assembly-line-1.jpg" width="1000" height="720" alt="Assembly line for WOOKTOOL tape measures" />
+    </section>
+    <section class="paths">
+      <p class="eyebrow">Custom hand tool projects</p>
+      <h2>What would you like to change?</h2>
+      <div class="pair">
+        <a class="case" href="/custom-tool-projects/#existing">
+          <img src="/images/custom-projects/knife-color-samples.webp" alt="Color samples for a private-label folding utility knife" width="360" height="360" loading="lazy" />
+          <div>
+            <h3>Customize an existing tool</h3>
+            <p>See how a buyer compared colors and checked logo placement on a folding utility knife.</p>
+            <span class="more">View the branding project →</span>
+          </div>
+        </a>
+        <a class="case" href="/custom-tool-projects/#development">
+          <img src="/images/custom-projects/gift-tape-measure.webp" alt="Finished gift tape measure made from a buyer’s concept" width="360" height="360" loading="lazy" />
+          <div>
+            <h3>Develop a new design</h3>
+            <p>Follow a gift tape measure from mold design and sample measurements to the printed scale and box.</p>
+            <span class="more">View the tooling project →</span>
+          </div>
+        </a>
       </div>
-    </div>
-  </section>
-  <CTA title="Need a China hand tools factory for your brand?" />
+    </section>
+    <section class="checks">
+      <h2>Before you approve a sample</h2>
+      <p>Compare your requirements with our <a href="/quality-control/">quality control process</a>. The <a href="/factory/#compliance-documents">RoHS summaries</a> cover specific tape measure samples. Tell us your model and destination market so we can check which documents apply.</p>
+    </section>
+  </div>
+  <CTA title="Discuss your order" text="Choose models for a bulk quote or share a reference photo, sketch or description. An estimated quantity per version helps us assess your options." primaryHref="/request-quote/#bulk" primaryLabel="Select models" secondaryHref="/request-quote/#project" secondaryLabel="Share a design" />
 </BaseLayout>
+
+<style>
+  .profile { width: min(90%,1180px); margin: 0 auto; padding: clamp(2rem,4vw,4rem) 0; }
+  .company,.pair,.case,.checks { display:grid; align-items:center; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:1.25rem; }
+  .company { gap:clamp(1.25rem,4vw,4rem); }
+  .company img { width:100%; aspect-ratio: 16/10; object-fit:cover; border-radius:var(--radius); }
+  .company h1 { font-size:clamp(2rem,3.55vw,3.45rem); }
+  .profile p:not(.eyebrow) { color:#44505e; }
+  .paths { border-top:1px solid var(--line); margin:clamp(2rem,4vw,3.5rem) 0 2rem; padding-top:2rem; }
+  .pair { align-items:stretch; }
+  .case { grid-template-columns:32% 1fr; padding:1rem; border:1px solid var(--line); border-radius:var(--radius); background:white; }
+  .case:hover,.case:focus-visible { border-color:var(--accent); }
+  .case img { width:100%; aspect-ratio:1; object-fit:contain; }
+  .case h3,.case p { margin-bottom:.6rem; }
+  .more,.checks a { color:var(--accent-dark); font-weight:700; }
+  .more:hover,.case:hover .more,.checks a { text-decoration:underline; text-underline-offset:3px; }
+  .checks { grid-template-columns:1fr 2fr; padding:1.5rem; border-left:4px solid var(--accent); background:var(--soft); }
+  .checks p,.checks h2 { margin:0; }
+  .checks h2 { font-size:1.4rem; }
+  @media(max-width:960px) {
+    .pair,.checks { grid-template-columns:1fr; }
+    .case { grid-template-columns: min(26%,170px) 1fr; }
+  }
+  @media(max-width:720px) {
+    .company { grid-template-columns:1fr; }
+    .case { gap:1rem; grid-template-columns:1fr; }
+    .case img { height:155px; }
+    .checks { padding:1rem; gap:.6rem; }
+  }
+</style>

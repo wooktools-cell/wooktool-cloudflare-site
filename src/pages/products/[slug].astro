@@ -6,7 +6,7 @@ import FAQ from "../../components/FAQ.astro";
 import CatalogProductCard from "../../components/CatalogProductCard.astro";
 import GeoAnswerBlock from "../../components/GeoAnswerBlock.astro";
 import { catalogProducts, productRoutes, site } from "../../siteData.js";
-import { faqSchema } from "../../schema.js";
+import { organizationRef, faqSchema } from "../../schema.js";
 import imageVariants from "../../image-variants.json";
 
 export function getStaticPaths() {
@@ -209,8 +209,7 @@ const productSchema = {
     name: site.name
   },
   manufacturer: {
-    "@type": "Organization",
-    name: site.companyName,
+    ...organizationRef,
     url: site.domain
   },
   category: product.category,
