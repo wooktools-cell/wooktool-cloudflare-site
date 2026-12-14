@@ -23,7 +23,18 @@ const socialLinks = [
   path="/contact/"
   schema={contactSchema}
 >
-  <section class="page-intro"><div><p class="eyebrow">Contact</p><h1>Send Your RFQ to wooktools</h1><p>Send your RFQ details and the wooktools sales team will review product interest, estimated quantity, customization needs, packaging, target market, and delivery requirements.</p></div></section>
+  <section class="page-intro">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h1>Send Your RFQ to wooktools</h1>
+      <p>Choose models for a bulk order or upload a photo or drawing for a custom project. We review your specifications, packaging and quantity before confirming MOQ and price.</p>
+      <div class="button-row">
+        <a class="button button-primary" href="/request-quote/#bulk" data-track="contact_bulk_click">Select models for a bulk quote</a>
+        <a class="button button-secondary" href="/request-quote/#project" data-track="contact_project_click">Upload a reference image</a>
+      </div>
+      <p style="margin-top: 1rem">Just have a question? <a href="#rfq-form" data-track="contact_form_click" style="text-decoration: underline; text-underline-offset: 3px">Send a message</a></p>
+    </div>
+  </section>
   <section class="section">
     <div class="section-inner grid two">
       <div class="contact-panel">
@@ -45,7 +56,7 @@ const socialLinks = [
           <a class="button button-secondary" href={site.alibabaUrl} data-track="alibaba_click">Alibaba Store</a>
         </div>
       </div>
-      <div class="contact-panel" id="rfq-form">
+      <div class="contact-panel" id="rfq-form" style="scroll-margin-top: 7rem">
         <h2>RFQ form</h2>
         <ContactForm />
       </div>
