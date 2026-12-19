@@ -1,4 +1,4 @@
-import { blogPosts, productCategories, productRoutes, site } from "../siteData.js";
+import { blogPosts, productCategories, discoveryProducts, site } from "../siteData.js";
 
 const absoluteUrl = (path) => new URL(path, site.domain).toString();
 const cleanText = (value = "") =>
@@ -31,7 +31,7 @@ const corePages = [
   ["/contact/", "RFQ and contact page"]
 ];
 
-const featuredProducts = productRoutes.slice(0, 24).map((product) => ({
+const featuredProducts = discoveryProducts.slice(0, 24).map((product) => ({
   title: product.title,
   href: `/products/${product.slug}/`,
   category: product.category,

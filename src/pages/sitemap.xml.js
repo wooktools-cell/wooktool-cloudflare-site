@@ -1,4 +1,4 @@
-import { catalogPages, productRoutes, site } from "../siteData.js";
+import { catalogPages, discoveryProducts, site } from "../siteData.js";
 import { cmsBlogPosts } from "../blogData.js";
 
 const lastModified = undefined; // Omit unknown dates; blog publication dates remain available.
@@ -26,9 +26,8 @@ const staticPaths = [
   "/blog/tape-measure-accuracy-classes/"
 ];
 
-const productPaths = productRoutes.map((product) => `/products/${product.slug}/`);
+const productPaths = discoveryProducts.map((product) => `/products/${product.slug}/`);
 const productCatalogPagePaths = catalogPages
-  .filter((page) => page.page > 1)
   .map((page) => page.href);
 const cmsBlogPaths = cmsBlogPosts.map((post) => post.href);
 const cmsBlogDateMap = new Map(cmsBlogPosts.map((post) => [post.href, post.updated || post.date]));

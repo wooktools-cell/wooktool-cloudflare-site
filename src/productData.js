@@ -58,7 +58,10 @@ const allProducts = Object.values(productModules)
 
 export const productRoutes = allProducts;
 
-export const catalogProducts = allProducts.filter((product) => !product.excludeFromCatalog);
+// Non-catalog OEM landing pages still belong in discovery feeds.
+export const discoveryProducts = allProducts.filter((product) => !product.inquiryOnly);
+
+export const catalogProducts = allProducts.filter((product) => !product.excludeFromCatalog && !product.inquiryOnly);
 
 export const catalogPages = chunkProducts(catalogProducts, 5);
 

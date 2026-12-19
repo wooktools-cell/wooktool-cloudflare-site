@@ -116,7 +116,7 @@ Before asking a factory to print cartons or private-label retail packs, confirm 
 - Traceability/batch reference and retained supplier documents
 - Pre-shipment inspection points tied to the approved sample
 
-For help assembling the product-side information, use the [multi-model quote builder](/product-catalog-quote-builder/) to select WOOKTOOL models and specify quantity, packaging, and customization requirements. The buyer remains responsible for obtaining any legal or compliance assessment required for the intended markets.
+For help assembling the product-side information, use the [multi-model quote builder](/request-quote/#bulk) to select WOOKTOOL models and specify quantity, packaging, and customization requirements. The buyer remains responsible for obtaining any legal or compliance assessment required for the intended markets.
 
 ## FAQ
 

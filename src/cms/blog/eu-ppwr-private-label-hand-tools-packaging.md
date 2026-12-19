@@ -128,7 +128,7 @@ When requesting a quotation, send:
 - Required carton data and shipping destination
 - Target sample and launch date
 
-You can select products and submit model, quantity, and packaging requirements through the [WOOKTOOL multi-model RFQ page](/product-catalog-quote-builder/). WOOKTOOL can provide model-specific packaging and carton data for the sourcing project; the importer or brand owner should complete the applicable EU packaging and legal review for its market.
+You can select products and submit model, quantity, and packaging requirements through the [WOOKTOOL multi-model RFQ page](/request-quote/#bulk). WOOKTOOL can provide model-specific packaging and carton data for the sourcing project; the importer or brand owner should complete the applicable EU packaging and legal review for its market.
 
 ## FAQ
 
