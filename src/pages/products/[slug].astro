@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import RetailSetDetail from "../../components/RetailSetDetail.astro";
 import CTA from "../../components/CTA.astro";
 import CompactRFQ from "../../components/CompactRFQ.astro";
 import FAQ from "../../components/FAQ.astro";
@@ -277,11 +278,12 @@ const productPageSchema = [
   path={`/products/${product.slug}/`}
   image={product.image}
   type="product"
-  schema={productPageSchema}
+  schema={product.retailSet ? [breadcrumbSchema] : productPageSchema}
 >
   <Fragment slot="head">
     <link rel="preload" as="image" href={displayImage(product.image)} fetchpriority="high" />
   </Fragment>
+  {product.retailSet ? <RetailSetDetail product={product} /> : (<>
   <section class="page-intro product-page-intro">
     <div class="product-intro-layout">
       <div class="product-intro-copy">
@@ -497,6 +499,7 @@ const productPageSchema = [
     secondaryLabel={customizationLabel}
     secondaryHref={customizationPath}
   />
+  </>)}
 </BaseLayout>
 
 <script>

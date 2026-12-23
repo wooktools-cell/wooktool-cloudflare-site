@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import CTA from "../components/CTA.astro";
 import CompactRFQ from "../components/CompactRFQ.astro";
 import FAQ from "../components/FAQ.astro";
+import RetailSets from "../components/RetailSets.astro";
 import ProductListing from "../components/ProductListing.astro";
 import SeoResourceLinks from "../components/SeoResourceLinks.astro";
 import GeoAnswerBlock from "../components/GeoAnswerBlock.astro";
@@ -172,7 +173,7 @@ const screwdriverSchema = [
     <div>
       <p class="eyebrow">Screwdriver sets</p>
       <h1>Custom Screwdriver Set Manufacturer in China</h1>
-      <p>Choose the bit mix, handles and case for your retail range. Send your assortment list or a photo to discuss a custom set.</p>
+      <p>Our factory makes screwdriver sets for private labels. Choose handle colors, logo printing and branded packaging. Minimum orders vary by design and production process.</p>
       <div class="button-row">
         <a class="button button-primary" href="#models">Browse models</a>
         <a class="button button-secondary" href="/request-quote/#project" data-track="range_reference_click">Send a photo</a>
@@ -186,10 +187,11 @@ const screwdriverSchema = [
   </section>
 
   <div id="models" class="range-models">
+  <RetailSets />
   <ProductListing
-    products={categoryCatalogs["Screwdriver Sets"]}
+    products={categoryCatalogs["Screwdriver Sets"].filter(p => !p.retailSet)}
     eyebrow="Screwdriver set products"
-    title="WOOKTOOL screwdriver set product range"
+    title="More screwdriver sets"
     description="Select a model for specifications or request a quote directly from the list."
     showPagination={false}
     visibleCount={5}

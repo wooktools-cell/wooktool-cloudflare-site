@@ -1,0 +1,73 @@
+---
+import { catalogProducts } from "../siteData.js";
+const {product:p}=Astro.props;
+const photos=[p.image,...p.detailImages];
+const sets=catalogProducts.filter(x=>x.retailSet);
+---
+<section class="section-inner detail">
+  <a class="back" href="/screwdriver-sets/#models">← All screwdriver sets</a>
+  <div class="pair">
+    <div data-set-gallery>
+      <a class="main-photo" href={p.image} aria-label="Enlarge photo"><img src={p.image} alt={p.title+" · "+p.captions[0]} width="1100" height="1100" fetchpriority="high" /></a>
+      <div class="caption" aria-live="polite">1 / {photos.length} · {p.captions[0]}</div>
+      <div class="thumbs">
+        {photos.map((src,i)=><button type="button" aria-pressed={i===0?"true":"false"} data-caption={p.captions[i]}><img src={i===0?p.thumbnail:src} data-full={src} alt={p.title+" · "+p.captions[i]} width="100" height="100" /></button>)}
+      </div>
+      <dialog aria-label="Product photo"><button type="button" aria-label="Close photo">×</button><img alt="" /></dialog>
+    </div>
+    <div>
+      <b>WOOKTOOL　/　{p.catalogCode}</b><h1>{p.title}</h1>
+      <p>{p.introduction}</p>
+      <dl>{Object.entries(p.specs).map(([label,value])=><div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+      <h2>Flexible MOQ for private label orders</h2>
+      <p>Send your target quantity and artwork. We’ll confirm the minimum order for your colors, printing and packaging.</p>
+      <div class="button-row">
+        <a class="button button-primary" href={`/request-quote/?model=${p.catalogCode}#rfq-title`} data-track="product_intro_rfq_click">Request a bulk quote</a>
+        <a class="button button-secondary" href="/request-quote/#project" data-track="product_intro_reference_click">Send a reference photo</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section soft"><div class="section-inner">
+  <h2>Compare all four sets</h2>
+  <table><tbody>{sets.map(item=><tr><th scope="row"><a href={`/products/${item.slug}/`}>{item.catalogCode}</a></th><td>{item.shortTitle}</td><td>{item.summary}</td></tr>)}</tbody></table>
+</div></section>
+<script>
+  for(const gallery of document.querySelectorAll('[data-set-gallery]')){
+    const main=gallery.querySelector<HTMLAnchorElement>('.main-photo')!;
+    const photo=main.querySelector('img')!;
+    const dialog=gallery.querySelector('dialog')!;
+    const buttons=gallery.querySelectorAll<HTMLButtonElement>('.thumbs button');
+    buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+      const img=button.querySelector('img')!;
+      main.href=photo.src=img.dataset.full!;
+      photo.alt=img.alt;
+      gallery.querySelector('.caption')!.textContent=(i+1)+' / '+buttons.length+' · '+button.dataset.caption;
+      buttons.forEach(t=>t.setAttribute('aria-pressed',String(t===button)));
+    }));
+    main.addEventListener('click',event=>{
+      if(!dialog.showModal)return;
+      event.preventDefault();
+      const full=dialog.querySelector('img')!;
+      full.src=photo.src;
+      full.alt=photo.alt;
+      dialog.showModal();
+    });
+    dialog.addEventListener('click',()=>dialog.close());
+  }
+</script>
+<style>
+  .detail{padding-block:32px}.pair{display:grid;grid-template-columns:42% 1fr;gap:6%;margin:30px auto}
+  .pair h1{font-size:clamp(30px,3vw,43px);line-height:1.1;margin:12px 0}
+  b,.back,th a,.pair h2{color:#a43d00}.pair h2{font-size:20px}
+  p{color:#485868;line-height:1.55;margin:8px 0 20px}
+  dl>div{display:grid;grid-template-columns:35% 1fr;gap:10px;padding:10px 0;border-top:1px solid #ddd;font-size:15px}
+  dd{margin:0}dt{font-weight:bold}
+  .main-photo,.thumbs button{display:block;cursor:pointer;background:white;border:1px solid #ddd;padding:8px;border-radius:6px}
+  .main-photo{cursor:zoom-in}.main-photo img,.thumbs img{display:block;width:100%;height:auto}
+  .thumbs{display:flex;gap:8px}.thumbs button{width:21%}.thumbs button[aria-pressed=true]{border-color:#d95808;box-shadow:inset 0 0 0 1px #d95808}
+  .caption{font-size:14px;margin:10px 0}dialog{border:none;border-radius:9px;padding:12px}dialog img{display:block;max-width:82vw;max-height:80vh}dialog::backdrop{background:#172330b0}
+  dialog button{display:block;margin-left:auto;font-size:25px;cursor:pointer;background:white;border:none}
+  table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:12px;border-bottom:1px solid #ddd}
+  @media(max-width:740px){.pair{display:block}.pair>div+div{margin-top:22px}td,th{display:block;border:0;padding:3px}th{border-top:1px solid #ccc;padding-top:12px}td:last-child{padding-bottom:12px}}
+</style>

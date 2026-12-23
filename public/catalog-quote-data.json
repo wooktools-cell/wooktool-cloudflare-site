@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-04",
+  "updated": "2026-12-23",
   "categories": [
     {
       "id": "tape",
@@ -2034,6 +2034,62 @@
         }
       ],
       "customization": "Logo, handle color, bit configuration, case layout and retail packaging"
+    },
+    {
+      "family": "screwdriver",
+      "code": "WT-SD-PH2",
+      "name": "WT-SD-PH2 | 6-Piece Red Handle Phillips and Slotted Screwdriver Set",
+      "image": "/images/products/catalog/wt-sd-ph2-thumb.webp",
+      "specifications": [
+        {
+          "value": "6-Piece Red Handle Set",
+          "carton": "",
+          "cartonSize": ""
+        }
+      ],
+      "customization": "Handle logo printing, custom handle colors, set configuration and branded retail packaging"
+    },
+    {
+      "family": "screwdriver",
+      "code": "WT-SD06",
+      "name": "WT-SD06 | 6-Piece Phillips and Slotted Screwdriver Set",
+      "image": "/images/products/catalog/wt-sd06-thumb.webp",
+      "specifications": [
+        {
+          "value": "6-Piece Two-Tone Set",
+          "carton": "",
+          "cartonSize": ""
+        }
+      ],
+      "customization": "Handle logo printing, custom handle colors, set configuration and branded retail packaging"
+    },
+    {
+      "family": "screwdriver",
+      "code": "WT-SD11",
+      "name": "WT-SD11 | 11-Piece Magnetic Multi-Bit Screwdriver Set",
+      "image": "/images/products/catalog/wt-sd11-thumb.webp",
+      "specifications": [
+        {
+          "value": "11-Piece Magnetic Bit Set",
+          "carton": "",
+          "cartonSize": ""
+        }
+      ],
+      "customization": "Handle logo printing, custom handle colors, set configuration and branded retail packaging"
+    },
+    {
+      "family": "screwdriver",
+      "code": "WT-SD20M",
+      "name": "WT-SD20M | 20-Piece Screwdriver and Metric Nut Driver Set",
+      "image": "/images/products/catalog/wt-sd20m-thumb.webp",
+      "specifications": [
+        {
+          "value": "20-Piece Bit & Socket Set",
+          "carton": "",
+          "cartonSize": ""
+        }
+      ],
+      "customization": "Handle logo printing, custom handle colors, set configuration and branded retail packaging"
     }
   ]
 }

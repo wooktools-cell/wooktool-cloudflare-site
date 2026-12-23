@@ -1,0 +1,44 @@
+{
+  "slug": "20-piece-screwdriver-metric-nut-driver-set",
+  "order": 104,
+  "title": "20-Piece Screwdriver and Metric Nut Driver Set",
+  "category": "Screwdriver Sets",
+  "catalogCode": "WT-SD20M",
+  "retailSet": true,
+  "shortTitle": "20-Piece Bit & Socket Set",
+  "image": "/images/products/catalog/wt-sd20m-1.webp",
+  "thumbnail": "/images/products/catalog/wt-sd20m-thumb.webp",
+  "detailImages": [
+    "/images/products/catalog/wt-sd20m-2.webp",
+    "/images/products/catalog/wt-sd20m-3.webp",
+    "/images/products/catalog/wt-sd20m-4.webp"
+  ],
+  "captions": [
+    "Retail pack and accessory detail",
+    "Set overview",
+    "Grip detail",
+    "Application"
+  ],
+  "summary": "Ten bits and nine metric nut drivers from 5 to 13 mm.",
+  "introduction": "Use the bits for screws and the metric nut drivers for external hex nuts and bolt heads. The two storage strips keep the attachments separate and are excluded from the piece count. Our factory can match the handle color to your tool range, print your logo on the grip and customize the packaging to show the bit types and metric socket sizes.",
+  "specs": [
+    {
+      "label": "Driver",
+      "value": "One manual driver, red and light gray grip"
+    },
+    {
+      "label": "Phillips and slotted",
+      "value": "PH0, PH1, PH2 and 3, 4, 5, 6 mm"
+    },
+    {
+      "label": "Hex bits",
+      "value": "H4, H5, H6"
+    },
+    {
+      "label": "Metric nut drivers",
+      "value": "5 to 13 mm in 1 mm steps, nine sizes"
+    }
+  ],
+  "metaTitle": "20-Piece Screwdriver and Metric Nut Driver Set | WOOKTOOL",
+  "metaDescription": "Ten bits and nine metric nut drivers from 5 to 13 mm. Order from WOOKTOOL with custom handle colors, logo printing, branded packaging and flexible MOQ."
+}
